@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="10.0" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.teplitsa.TeplitsaController"
+      prefWidth="700" prefHeight="550">
+
+    <padding>
+        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+    </padding>
+
+    <Label text="Система 'Теплица'" style="-fx-font-size: 24px; -fx-font-weight: bold;">
+        <font>
+            <Font size="24"/>
+        </font>
+    </Label>
+
+    <Separator/>
+
+    <!-- Панель управления сервером -->
+    <HBox spacing="20.0" alignment="CENTER">
+        <Button text="Запустить сервер" onAction="#onStartServer" style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+        <Button text="Остановить сервер" onAction="#onStopServer" style="-fx-background-color: #f44336; -fx-text-fill: white;"/>
+        <Button text="Обновить статус" onAction="#onRefreshStatus"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Панель редактирования будильника -->
+    <Label text="Настройка будильника" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10.0" vgap="10.0">
+        <padding>
+            <Insets top="5.0" right="5.0" bottom="5.0" left="5.0"/>
+        </padding>
+
+        <Label text="Утренний будильник:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <HBox spacing="10.0" GridPane.rowIndex="0" GridPane.columnIndex="1">
+            <Label text="Час:"/>
+            <Spinner fx:id="hourSpinner" editable="true" prefWidth="70.0"/>
+            <Label text="Мин:"/>
+            <Spinner fx:id="minuteSpinner" editable="true" prefWidth="70.0"/>
+            <Label text="Сек:"/>
+            <Spinner fx:id="secondSpinner" editable="true" prefWidth="70.0"/>
+            <Button text="Применить" onAction="#onUpdateAlarmTime" style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+        </HBox>
+
+        <Label text="Будильник в гостиной:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <HBox spacing="10.0" GridPane.rowIndex="1" GridPane.columnIndex="1">
+            <Label text="Час:"/>
+            <Spinner fx:id="livingHourSpinner" editable="true" prefWidth="70.0"/>
+            <Label text="Мин:"/>
+            <Spinner fx:id="livingMinuteSpinner" editable="true" prefWidth="70.0"/>
+            <Label text="Сек:"/>
+            <Spinner fx:id="livingSecondSpinner" editable="true" prefWidth="70.0"/>
+            <Button text="Применить" onAction="#onUpdateLivingAlarmTime" style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+        </HBox>
+
+        <CheckBox fx:id="alarmActiveCheckbox" text="Утренний будильник активен" GridPane.rowIndex="2" GridPane.columnIndex="1" onAction="#onToggleAlarmActive"/>
+        <CheckBox fx:id="livingAlarmActiveCheckbox" text="Будильник в гостиной активен" GridPane.rowIndex="3" GridPane.columnIndex="1" onAction="#onToggleLivingAlarmActive"/>
+    </GridPane>
+
+    <Separator/>
+
+    <Label text="Статус устройств:" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <TextArea fx:id="statusArea" editable="false" wrapText="true" prefHeight="250.0" VBox.vgrow="ALWAYS"/>
+
+    <Separator/>
+
+    <Label fx:id="tickLabel" text="Тиков: 0" style="-fx-font-size: 12px;"/>
+
+    <ProgressBar fx:id="progressBar" prefWidth="660.0" progress="0.0"/>
+
+</VBox>
